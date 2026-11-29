@@ -5673,13 +5673,13 @@ void Saturn::InitSwitches() {
 	EcsGlycolPumpsSwitch.Register(PSH, "EcsGlycolPumpsSwitch", 2);
 
 	RightIntegralRotarySwitch.Register(PSH, "RightIntegralRotarySwitch", 0.0, 0.0, 10.0);
-	RightIntegralRotarySwitch.SetRotationRange(300.0 * RAD);
-	RightIntegralRotarySwitch.SetOffset(-150.0 * RAD);
+	RightIntegralRotarySwitch.SetRotationRange(300.0*RAD);
+	RightIntegralRotarySwitch.SetOffset(-150.0*RAD);
 	RightIntegralRotarySwitch.SetLowerLimit(10.0 / 300.0); //Used for mechanical stop
 
 	RightFloodRotarySwitch.Register(PSH, "RightFloodRotarySwitch", 0.0, 0.0, 10.0);
-	RightFloodRotarySwitch.SetRotationRange(300.0 * RAD);
-	RightFloodRotarySwitch.SetOffset(-150.0 * RAD);
+	RightFloodRotarySwitch.SetRotationRange(300.0*RAD);
+	RightFloodRotarySwitch.SetOffset(-150.0*RAD);
 
 	HighGainAntennaPitchPositionSwitch.Register(PSH, "HighGainAntennaPitchPositionSwitch", 6.0, 0.0, 12.0); //For now retain the 0-12 scaling of the bitmaps for checklist backwards compatibility
 	HighGainAntennaPitchPositionSwitch.SetRotationRange(PI);
