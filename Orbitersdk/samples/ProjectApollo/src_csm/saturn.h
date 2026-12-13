@@ -4306,6 +4306,8 @@ protected:
 	void InitFDAI(UINT mesh);
 
 	void VCFreeCam(VECTOR3 dir, bool slow);
+	
+	gcCore *pCore = gcGetCoreInterface();
 
 	//
 	// Integral Lights
