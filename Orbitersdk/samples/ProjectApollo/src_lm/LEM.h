@@ -73,6 +73,13 @@
 #include "LMMalfunctionSimulation.h"
 #include "CueCardManager.h"
 
+#ifdef _OPENORBITER
+#include <gcCoreAPI.h>
+#else
+#include <gcConst.h>
+#endif
+
+
 enum LMRCSThrusters
 {
 	LMRCS_A1U = 0,
@@ -857,6 +864,8 @@ protected:
 	void UpdateSpaceEVA(void);
 
 	OBJHANDLE hSPACEEVA;
+	
+	gcCore *pCore = gcGetCoreInterface();
 
 #ifdef _OPENORBITER
 	void SetVCLighting(UINT meshidx, DWORD *matList, MatProp EmissionMode, double state, int cnt);
