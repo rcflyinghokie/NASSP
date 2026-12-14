@@ -77,8 +77,7 @@
 #include <gcCoreAPI.h>
 #else
 #include <gcConst.h>
-#endif
-
+#endif // _OPENORBITER
 
 enum LMRCSThrusters
 {
@@ -864,8 +863,8 @@ protected:
 	void UpdateSpaceEVA(void);
 
 	OBJHANDLE hSPACEEVA;
-	
-	gcCore *pCore = gcGetCoreInterface();
+
+	gcCore* pCore;
 
 #ifdef _OPENORBITER
 	void SetVCLighting(UINT meshidx, DWORD *matList, MatProp EmissionMode, double state, int cnt);

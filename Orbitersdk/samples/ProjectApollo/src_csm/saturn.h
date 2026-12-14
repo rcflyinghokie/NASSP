@@ -4355,6 +4355,8 @@ protected:
 	
 	gcCore *pCore = gcGetCoreInterface();
 
+	gcCore* pCore;
+
 	//
 	// Integral Lights
 	//
