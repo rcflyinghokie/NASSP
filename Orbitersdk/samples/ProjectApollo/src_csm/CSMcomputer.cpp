@@ -920,8 +920,8 @@ static SetLabelScaleFunc GetLabelScaleFunc() {
 
 // CustomCamera for Optics
 void CMOptics::UpdateOpticsCustomCam(VECTOR3 camPos, VECTOR3 camDir, VECTOR3 camUp) {
-	gcCore* pCore = gcGetCoreInterface();
-	if (pCore) {
+
+	if (sat->pCore) {
 		// This custom camera is also supposed to show surface labels to assist in P23 on landmarks.
 		// The flag for that is fefined here to allow builds against old Orbiter versions, where this is not part of the public API.
 		// Might replace later when builds against newer Orbiter versions are common.
@@ -932,7 +932,7 @@ void CMOptics::UpdateOpticsCustomCam(VECTOR3 camPos, VECTOR3 camDir, VECTOR3 cam
 
 		//sat->hOpticsCustomCam = pCore->SetupCustomCamera(sat->hOpticsCustomCam, oapiCameraTarget(), camPos, camDir, camUp, 0.905 * RAD, sat->srfOpticsCustomCam, CUSTOMCAM_DEFAULTS | SurfaceLabelFlag);
 		//sat->hOpticsCustomCam = pCore->SetupCustomCamera(sat->hOpticsCustomCam, oapiCameraTarget(), camPos, camDir, camUp, 0.905 * RAD, sat->srf[Saturn::SRF_VC_OPTICS_TMP_CUSTOMCAM], CUSTOMCAM_DEFAULTS);
-		sat->hOpticsCustomCam = pCore->SetupCustomCamera(sat->hOpticsCustomCam, oapiCameraTarget(), camPos, camDir, camUp, 0.905 * RAD, sat->srf[Saturn::SRF_VC_OPTICS_TMP_CUSTOMCAM], CUSTOMCAM_DEFAULTS | SurfaceLabelFlag);
+		sat->hOpticsCustomCam = sat->pCore->SetupCustomCamera(sat->hOpticsCustomCam, oapiCameraTarget(), camPos, camDir, camUp, 0.905 * RAD, sat->srf[Saturn::SRF_VC_OPTICS_TMP_CUSTOMCAM], CUSTOMCAM_DEFAULTS | SurfaceLabelFlag);
 
 		// We dynamically load the scaling function since the Orbiter installation might not have it.
 		// This way this logic is compatible to old Orbiter versions.
@@ -955,7 +955,7 @@ void CMOptics::UpdateOpticsCustomCam(VECTOR3 camPos, VECTOR3 camDir, VECTOR3 cam
 		}
 
 		if (CustomCam) {
-			pCore->CustomCameraOnOff(sat->hOpticsCustomCam, true);
+			sat->pCore->CustomCameraOnOff(sat->hOpticsCustomCam, true);
 			CustomCam = false;
 		}
 	}
