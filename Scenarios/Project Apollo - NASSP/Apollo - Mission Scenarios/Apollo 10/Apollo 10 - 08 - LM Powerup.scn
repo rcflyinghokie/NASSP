@@ -13748,7 +13748,7 @@ EVENTTIMER_END
   FILE Doc\Project Apollo - NASSP\Checklists\Apollo 10 LM Checklists.xls
   COMPLETE 1
   FLASHING 1
-  LASTITEMTIME 303714.5625
+  LASTITEMTIME 341075.29125
   AUTOEXECUTESLOWDELAY 2.0
   WAITFORCOMPLETION 0
   <container> 
@@ -13923,6 +13923,7 @@ EVENTTIMER_END
   </item> 
   <item> 
   INDEX 42
+  STATUS 1
   </item> 
   <item> 
   INDEX 43
@@ -14920,7 +14921,7 @@ EVENTTIMER_END
   <item> 
   INDEX 374
   </item> 
-  SEQUENCE 42
+  SEQUENCE 43
   TIME 294602.15625
   </container> 
   <group> 
