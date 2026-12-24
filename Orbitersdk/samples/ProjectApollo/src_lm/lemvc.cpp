@@ -1035,7 +1035,6 @@ void LEM::RegisterActiveAreas()
 	//
 	ReleaseSurfacesVC();
 
-
 	SURFHANDLE MainPanelTex1 = oapiGetTextureHandle(hLMVC, VC_TEX_LMVC_dds);
 	SURFHANDLE MainPanelTex2 = oapiGetTextureHandle(hLMVC, VC_TEX_LMVC_2_dds);
 
