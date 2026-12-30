@@ -96,6 +96,7 @@ public:
 	static INT_PTR CALLBACK DlgProcFrame (HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 	static INT_PTR CALLBACK DlgProcVisual (HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 	static INT_PTR CALLBACK DlgProcControl (HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK DlgProcAutosave(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 protected:
 	void WriteConfig(FILEHANDLE hFile);
@@ -144,11 +145,14 @@ ProjectApolloConfigurator::ProjectApolloConfigurator (): LaunchpadItem ()
 			sscanf(line + 13, "%i", &gParams.Saturn_VcInfoEnabled);
 		} else if (!strnicmp(line, "VIBRATIONVISUALIZED", 19)) {
 			sscanf(line + 19, "%i", &gParams.Saturn_VibrationVisualization);
-		} else if (!strnicmp(line, "AUTOSAVE_ENABLED", 16)) {
+		}
+		else if (!strnicmp(line, "AUTOSAVE_ENABLED", 16)) {
 			sscanf(line + 16, "%i", &gParams.Saturn_AutosaveEnabled);
-		} else if (!strnicmp(line, "AUTOSAVE_INTERVAL", 17)) {
+		}
+		else if (!strnicmp(line, "AUTOSAVE_INTERVAL", 17)) {
 			sscanf(line + 17, "%i", &gParams.Saturn_AutosaveInterval);
-		} else if (!strnicmp(line, "AUTOSAVE_NOTIFICATION", 21)) {
+		}
+		else if (!strnicmp(line, "AUTOSAVE_NOTIFICATION", 21)) {
 			sscanf(line + 21, "%i", &gParams.Saturn_AutosaveNotification);
 		}
 	}	
@@ -273,7 +277,7 @@ INT_PTR CALLBACK ProjectApolloConfigurator::DlgProcFrame (HWND hWnd, UINT uMsg, 
 		SendMessage(hTab, TCM_INSERTITEM, 2, (LPARAM) &tabitem);
 
 		tabitem.pszText = "Autosave";
-		SendMessage(hTab, TCM_INSERTITEM, 3, (LPARAM) &tabitem);
+		SendMessage(hTab, TCM_INSERTITEM, 3, (LPARAM)&tabitem);
 
 		// set tab control display area
 		GetWindowRect(hTab, &rc);
@@ -295,7 +299,7 @@ INT_PTR CALLBACK ProjectApolloConfigurator::DlgProcFrame (HWND hWnd, UINT uMsg, 
 		MoveWindow(gParams.hDlgTabs[2], pt.x, pt.y, rc.right - rc.left, rc.bottom - rc.top, false);
 		ShowWindow(gParams.hDlgTabs[2], SW_HIDE);
 
-		gParams.hDlgTabs[3] = CreateDialog(gParams.hInst, MAKEINTRESOURCE(IDD_PAGEAUTOSAVE), hWnd, (DLGPROC) DlgProcAutosave);
+		gParams.hDlgTabs[3] = CreateDialog(gParams.hInst, MAKEINTRESOURCE(IDD_PAGEAUTOSAVE), hWnd, (DLGPROC)DlgProcAutosave);
 		MoveWindow(gParams.hDlgTabs[3], pt.x, pt.y, rc.right - rc.left, rc.bottom - rc.top, false);
 		ShowWindow(gParams.hDlgTabs[3], SW_HIDE);
 
@@ -628,7 +632,7 @@ INT_PTR CALLBACK ProjectApolloConfigurator::DlgProcControl (HWND hWnd, UINT uMsg
 	return 0;
 }
 
-BOOL CALLBACK ProjectApolloConfigurator::DlgProcAutosave (HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK ProjectApolloConfigurator::DlgProcAutosave(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	char buffer[100];
 

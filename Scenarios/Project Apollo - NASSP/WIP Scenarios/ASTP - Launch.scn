@@ -4,6 +4,7 @@ Launch of ASTP at 19:50 GMT on July 15th, 1975.
 Required Addons:
 VesselBuilder for Orbiter: https://www.orbiter-forum.com/threads/vesselbuilder-for-orbiter.36956/#post-555500
 Soyuz 7K for Orbiter 2016: https://www.orbiter-forum.com/resources/soyuz-7k-for-orbiter-2016.318/
+Note: Soyuz 7K requires an x86 build of Orbiter to function
 END_DESC
 
 BEGIN_ENVIRONMENT
@@ -23,8 +24,8 @@ BEGIN_CAMERA
   FOV 60.00
 END_CAMERA
 
-BEGIN_PANEL
-END_PANEL
+BEGIN_VC
+END_VC
 
 BEGIN_SHIPS
 AS-210:ProjectApollo/Saturn1B
