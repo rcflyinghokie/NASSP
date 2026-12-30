@@ -4,7 +4,7 @@ name: CMake on a single platform
 
 on:
   push:
-    branches: [ "CMake" ]
+    branches: [ "NASSP9-J-Mission" ]
 
 env:
   run: FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true
@@ -12,7 +12,7 @@ env:
   GH_TOKEN: ${{github.token}}
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
   BUILD_TYPE: RelWithDebInfo
-  BUILD_NAME: NASSP-V9.0-Orbiter2024-${{github.run_number}}
+  BUILD_NAME: NASSP-V9.0-Orbiter2026-J-Mission-${{github.run_number}}
 
 jobs:
   build:
@@ -25,24 +25,24 @@ jobs:
     steps:
     - uses: actions/checkout@v6
     
-    - name: Check dependency cache for Orbiter 2024 x64
+    - name: Check dependency cache for Orbiter 2026 x64
       uses: actions/cache@v5
       id: cache
       with:
-        path: ${{github.workspace}}/Orbiter2024-x64.zip
-        key: O2024-x64-zip
+        path: ${{github.workspace}}/Orbiter2026-x64.zip
+        key: O2026-x64-zip
     
-    - name: Download Orbiter 2024 x64 if not cached
+    - name: Download Orbiter 2026 x64 if not cached
       if: steps.cache.outputs.cache-hit != 'true'
-      run: Invoke-WebRequest -Uri https://github.com/orbitersim/orbiter/releases/download/2024/Orbiter-x64.zip -OutFile ${{github.workspace}}/Orbiter2024-x64.zip
+      run: Invoke-WebRequest -Uri https://github.com/orbitersim/orbiter/actions/runs/52617285330/artifacts/18186381591 -OutFile ${{github.workspace}}/Orbiter2026-x64.zip
     
     - name: Extract Orbiter
-      run: Expand-Archive -Force ${{github.workspace}}/Orbiter2024-x64.zip ${{github.workspace}}/Orbiter2024
+      run: Expand-Archive -Force ${{github.workspace}}/Orbiter2026-x64.zip ${{github.workspace}}/Orbiter2026
 
     - name: Configure CMake
       # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
       # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
-      run: cmake -DORBITER_INSTALL_DIR:STRING="${{github.workspace}}/Orbiter2024" -DFINAL_INSTALL_DIR:STRING="${{github.workspace}}/install" -B ${{github.workspace}}/build -G "Visual Studio 18 2026" -A x64 ${{github.workspace}}/Orbitersdk/samples/ProjectApollo/
+      run: cmake -DORBITER_INSTALL_DIR:STRING="${{github.workspace}}/Orbiter2026" -DFINAL_INSTALL_DIR:STRING="${{github.workspace}}/install" -B ${{github.workspace}}/build -G "Visual Studio 18 2026" -A x64 ${{github.workspace}}/Orbitersdk/samples/ProjectApollo/
 
     - name: Build
       # Build your program with the given configuration
