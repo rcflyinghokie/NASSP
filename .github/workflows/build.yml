@@ -34,7 +34,7 @@ jobs:
     
     - name: Download Orbiter 2026 x64 if not cached
       if: steps.cache.outputs.cache-hit != 'true'
-      run: Invoke-WebRequest -Uri https://github.com/orbitersim/orbiter/actions/runs/52617285330/artifacts/18186381591 -OutFile ${{github.workspace}}/Orbiter2026-x64.zip
+      run: Invoke-WebRequest -Uri https://cdn.openorbiter.space/orbiter-releases/Orbiter-2026-x64.zip -OutFile ${{github.workspace}}/Orbiter2026-x64.zip
     
     - name: Extract Orbiter
       run: Expand-Archive -Force ${{github.workspace}}/Orbiter2026-x64.zip ${{github.workspace}}/Orbiter2026
