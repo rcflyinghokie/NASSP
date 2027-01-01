@@ -1,5 +1,5 @@
 # Automatically build NASSP every night and update development release
-name: NASSP Nightly Development Build
+name: NASSP J-Mission Nightly Development Build
 
 on:
   schedule:
@@ -17,7 +17,7 @@ env:
   GH_TOKEN: ${{github.token}}
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
   BUILD_TYPE: RelWithDebInfo
-  BUILD_NAME: NASSP-V9-develop
+  BUILD_NAME: NASSP-V9-J-Mission-develop
 
 jobs:
 
@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: develop
+          ref: NASSP9-J-Mission
           fetch-depth: 0
 
       - name: Check for commits in the last 24 hours
@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: develop
+          ref: NASSP9-J-Mission
           
       - name: Get build version
         shell: pwsh
@@ -126,9 +126,9 @@ jobs:
             Write-Host "Creating Development release."
 
             gh release create $release $zip `
-              --target develop `
-              --title "NASSP 9 Development Build" `
-              --notes "NASSP 9 development build - nightly release." `
+              --target NASSP9-J-Mission `
+              --title "NASSP 9 J-Mission Development Build" `
+              --notes "NASSP 9 J-Mission development build - nightly release." `
               --prerelease
           }
 
